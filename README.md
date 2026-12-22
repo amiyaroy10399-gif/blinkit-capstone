@@ -16,7 +16,7 @@ sum of store_id = 59229
 
 
 
-## Pinned Cleaning Rationale (One Sentence per Rule)
+## **Pinned Cleaning Rationale (One Sentence per Rule) **
 
 Duplicates: Dropping exact duplicate rows keeps each order once so repeated exports do not inflate volume or skew averages.
 
