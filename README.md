@@ -9,7 +9,7 @@ Repository front door for the BITSoM Blinkit Delivery SLA Diagnostic decision pa
 4. `python3 code/part_c.py`
 
 ## Fingerprint (`outputs/fingerprint.txt`)
-```text
+
 orders_raw.csv rows = 9060
 sum of items = 37016
 sum of store_id = 59229
