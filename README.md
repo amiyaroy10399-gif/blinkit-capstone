@@ -41,27 +41,49 @@ Derived columns: Adding date, hour, band, SLA indicators, and category/peak flag
 ## Files in Repository
 
 Root files
+
 README.md: Front door documenting the run order from the repository root, reference fingerprint lines, cleaning rationale, and AI-assistance note.
+
 requirements.txt: Pins the Python dependencies (pandas, numpy, scipy).
+
 .gitignore: Keeps local/generated artifacts out of Git (notably data/, caches, and virtual environments, unless you explicitly choose to track data/orders_raw.csv).
+
 generate_data.py: Verbatim synthetic data generator that creates data/orders_raw.csv (9,060 rows).
+
 helpers.py: Shared CSV loading, deduplication, formatting, Welch test, and OLS reporting helpers imported by the scripts.
+
 code/ (Reproducible Pipeline)
+
 part_a.py: Computes the dataset fingerprint, applies the pinned cleaning rules in order, derives SLA/time columns, and exposes clean_part_a() for reuse.
+
 part_b.py: Builds the on_time_pct-sorted group tables and runs the two one-tailed Welch tests.
+
 part_c.py: Checks multicollinearity, fits the full and final OLS models, sizes and ranks the three candidate fixes, and computes cluster residuals.
+
 outputs/ (Generated Text & CSV Artifacts)
+
 fingerprint.txt: Records the three raw-data verification lines (orders_raw.csv rows, sum of items, sum of store_id).
+
 part_a_results.txt, part_b_results.txt, part_c_results.txt: Key-value summaries formatted with fmt().
+
 part_b_*_table.csv: Bottleneck breakdowns by cell (orders >= 150), band, category, and cluster.
+
 part_c_regression.csv and part_c_residual_by_cluster.csv: Final OLS coefficient table and mean residuals by cluster.
+
 docs/ (Analytical & Executive Narratives)
+
 kpi_tree.md and data_dictionary.md: Part A KPI hierarchy (owners, levers, guardrails) and 10-column raw schema with planted defect counts.
+
 part_b_findings.md and part_c_findings.md: Written interpretations, hypothesis-test caveats, fix prioritisation, and A/B test design.
+
 chart_spec.md and executive_memo.md: Specifications and backing tables for three zero-baseline charts, dashboard layout, and a concise director memo.
+
 agent/ (Governance, Runs & Audit Trail)
+
 agent_spec.md and grounding_pack.md: Assistant role, autonomy level, PII/causal guardrails, sourced metrics, and decision rules.
+
 baseline_run.md and run_1.md: Verbatim unguided and guided browser-chat transcripts.
+
 verification_log.md: Fact-check verdicts against outputs/, recorded defects, and the baseline-versus-guided comparison.
 
 
